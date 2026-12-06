@@ -35,6 +35,11 @@ def policy_set(body: dict = Body(...)):
     )
 
 
+@router.post("/限幅钉/超速口")
+def policy_speed_port(body: dict = Body(default={})):
+    return m.set_speed_cap(str(body.get("mode", "")))
+
+
 @router.get("/互锁环")
 def interlocks():
     return m.list_interlocks()
@@ -60,9 +65,26 @@ def estop_off():
     return m.clear_estop()
 
 
+@router.get("/点动手/预设")
+def jog_presets():
+    return m.list_jog_presets()
+
+
+@router.post("/点动手/{preset}")
+def jog_named(preset: str):
+    return m.run_named_jog(preset)
+
+
 @router.post("/点动手")
 def jog(body: dict = Body(...)):
-    return m.enqueue_jog(str(body["axis_id"]), float(body.get("delta", 5)), body.get("speed"))
+    preset = body.get("preset")
+    if preset:
+        return m.run_named_jog(str(preset), body)
+    speed = body.get("speed")
+    if speed in ("", None):
+        speed = None
+    ref = str(body.get("ref") or body.get("tag") or "")
+    return m.enqueue_jog(str(body["axis_id"]), float(body.get("delta", 5)), speed, ref=ref)
 
 
 @router.post("/到位令")

@@ -131,3 +131,100 @@ th { color: var(--muted); font-weight: 600; }
   .top { grid-template-columns: 1fr; }
   .nav { justify-content: flex-start; }
 }
+
+button:disabled { opacity: 0.55; cursor: not-allowed; }
+code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.92em;
+  background: #0d1117;
+  border: 1px solid var(--line);
+  padding: 1px 6px;
+  color: var(--haz);
+  border-radius: 3px;
+}
+
+/* ---- 超速主袋 / 点动手 ---- */
+.burst-panel { border-left-color: var(--haz); }
+.burst-head { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 12px; }
+.burst-head h3 { margin: 0; font-family: var(--display); font-size: 19px; }
+.port-link { color: var(--steel); font-size: 13px; font-weight: 600; text-decoration: none; margin-left: auto; }
+.port-link:hover { text-decoration: underline; }
+.auth-badge {
+  display: inline-block; padding: 4px 12px; font-size: 13px; font-weight: 700;
+  border: 1px solid var(--line); border-radius: 999px; background: #12171f;
+}
+.auth-badge.cap { color: var(--ok); border-color: var(--ok); }
+.auth-badge.reject { color: var(--danger); border-color: var(--danger); }
+.copy-strip {
+  display: flex; flex-wrap: wrap; gap: 8px 18px; align-items: center;
+  background: #12171f; border: 1px solid var(--line); padding: 10px 12px;
+  font-size: 14px; color: var(--muted); margin: 8px 0;
+}
+.copy-strip b { color: var(--text); font-weight: 700; }
+.copy-strip .over-speed { color: var(--danger); font-size: 16px; }
+.params-strip { border-left: 3px solid var(--steel); }
+.burst-actions { margin-top: 14px; }
+.burst-btn {
+  font-size: 15px; padding: 12px 18px;
+  box-shadow: 0 0 0 1px rgba(245, 197, 24, 0.35), 0 8px 22px rgba(0, 0, 0, 0.35);
+}
+.account-strip {
+  display: flex; flex-wrap: wrap; gap: 8px 18px; align-items: center;
+  margin-top: 12px; padding: 10px 12px;
+  background: #12171f; border: 1px dashed var(--line); font-size: 14px;
+}
+.axis-card {
+  min-width: 190px; flex: 1 1 190px;
+  background: #12171f; border: 1px solid var(--line);
+  border-left: 3px solid var(--steel); padding: 12px 14px;
+}
+.axis-card strong { font-family: var(--display); font-size: 16px; }
+.axis-card div { color: var(--muted); font-size: 13px; margin: 3px 0; }
+.tag.state-idle { color: var(--ok); border-color: var(--ok); }
+.tag.state-moving { color: var(--haz); border-color: var(--haz); }
+.tag.state-held { color: var(--haz); border-color: var(--haz); }
+.tag.state-estop { color: var(--danger); border-color: var(--danger); }
+
+/* ---- 限幅钉超速处置口 ---- */
+.port-panel { border-left-color: var(--steel); }
+.port-head { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; }
+.port-head h3 { margin: 0; font-family: var(--display); font-size: 19px; }
+.port-current { padding: 4px 12px; border: 1px solid var(--line); border-radius: 999px; font-size: 13px; font-weight: 700; background: #12171f; }
+.port-current.cap { color: var(--ok); border-color: var(--ok); }
+.port-current.reject { color: var(--danger); border-color: var(--danger); }
+.port-switch { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 12px 0; }
+.port-btn {
+  display: flex; flex-direction: column; gap: 6px; text-align: left;
+  background: #12171f; color: var(--text); border: 1px solid var(--line);
+  padding: 14px 16px; font-family: var(--font); font-weight: 400; cursor: pointer;
+  transition: border-color .12s ease, box-shadow .12s ease;
+}
+.port-btn:hover { border-color: var(--steel); }
+.port-btn .port-btn-title { display: flex; align-items: center; gap: 8px; font-size: 17px; }
+.port-btn .port-btn-title strong { font-family: var(--display); }
+.port-btn .port-btn-desc { color: var(--muted); font-size: 13px; line-height: 1.55; }
+.port-btn.cap.on { border-color: var(--ok); box-shadow: inset 0 0 0 1px var(--ok), 0 0 18px rgba(93, 222, 165, 0.12); }
+.port-btn.reject.on { border-color: var(--danger); box-shadow: inset 0 0 0 1px var(--danger), 0 0 18px rgba(255, 90, 90, 0.14); }
+.port-select-row label { min-width: auto; }
+@media (max-width: 760px) { .port-switch { grid-template-columns: 1fr; } }
+
+/* ---- 指令槽 / 事记标签 ---- */
+.disp-tag, .status-tag, .kind-tag {
+  display: inline-block; padding: 2px 8px; font-size: 12px;
+  border: 1px solid var(--line); color: var(--muted); white-space: nowrap;
+}
+.disp-tag.cap { color: var(--ok); border-color: var(--ok); }
+.disp-tag.reject { color: var(--danger); border-color: var(--danger); }
+.disp-tag.normal { color: var(--steel); border-color: var(--steel); }
+.status-tag.status-done { color: var(--ok); border-color: var(--ok); }
+.status-tag.status-rejected { color: var(--danger); border-color: var(--danger); }
+.status-tag.status-running, .status-tag.status-queued { color: var(--haz); border-color: var(--haz); }
+.status-tag.status-cut { color: var(--danger); border-color: var(--danger); }
+.status-tag.status-held { color: var(--haz); border-color: var(--haz); }
+.row-rejected { background: rgba(255, 90, 90, 0.07); }
+.kind-tag.kind-overspeed_cap { color: var(--ok); border-color: var(--ok); }
+.kind-tag.kind-overspeed_reject, .kind-tag.kind-reject { color: var(--danger); border-color: var(--danger); }
+.kind-tag.kind-overspeed_port, .kind-tag.kind-policy { color: var(--haz); border-color: var(--haz); }
+.kind-code { margin-left: 6px; font-size: 11px; color: var(--muted); background: transparent; border: 0; padding: 0; }
+.event-row.event-overspeed_reject td { background: rgba(255, 90, 90, 0.05); }
+.event-row.event-overspeed_cap td { background: rgba(93, 222, 165, 0.04); }

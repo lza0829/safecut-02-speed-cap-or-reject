@@ -19,6 +19,8 @@ CREATE TABLE IF NOT EXISTS commands (
   kind TEXT NOT NULL,
   target REAL,
   speed REAL,
+  req_speed REAL,
+  disposition TEXT NOT NULL DEFAULT '',
   status TEXT NOT NULL,
   note TEXT DEFAULT ''
 );
@@ -66,6 +68,12 @@ def connect() -> sqlite3.Connection:
     con = sqlite3.connect(DB_PATH)
     con.row_factory = sqlite3.Row
     con.executescript(SCHEMA)
+    # 旧库补列：请求速度与超速处置档（cap/reject/normal）
+    cols = {r["name"] for r in con.execute("PRAGMA table_info(commands)").fetchall()}
+    if "req_speed" not in cols:
+        con.execute("ALTER TABLE commands ADD COLUMN req_speed REAL")
+    if "disposition" not in cols:
+        con.execute("ALTER TABLE commands ADD COLUMN disposition TEXT NOT NULL DEFAULT ''")
     return con
 
 
